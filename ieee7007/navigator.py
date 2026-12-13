@@ -179,7 +179,7 @@ class OntologyNavigator:
 
     def get_individuals_of_a_class_by_class_name(self, classname, strict=False):  # noqa: ARG002
         search_result = list()
-        for cls in self.get_class_by_name(classname):
+        for cls in self.get_class_by_name(classname, strict):
             search_result.extend(self.__onto__.search(type=cls))
         return search_result
 
