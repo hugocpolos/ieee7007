@@ -1,7 +1,7 @@
 import pytest
 
-from ieee7007.instances_loader import IndividualsLoader, InvalidOntologyCSVFile
 from ieee7007.factory import Factory
+from ieee7007.instances_loader import IndividualsLoader, InvalidOntologyCSVFile
 from tests.fake_ontology import FakeOntology
 
 
@@ -23,4 +23,3 @@ def test_loader_only_individuals():
         ld.load_from_csv_file('')
 
     ld.load_from_csv_file('./tests/test_data/single_individual.csv')
-

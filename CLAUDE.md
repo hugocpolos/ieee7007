@@ -54,6 +54,12 @@ Packaging is `pyproject.toml` (setuptools backend); the version lives there. The
 as package data. `pip install -e ".[test]"` ; tests in `tests/` (`pytest`). `requirements.txt` pins
 the owlready2 version CI and the pipenv environment use.
 
+Static checks (`pip install -e ".[lint]"`, versions pinned there), each a CI job of `lint.yml`:
+`ruff check .` is the linter (rules `F`, `B`, `I`, `UP` in `[tool.ruff]`; `ruff check --fix .`
+applies the safe fixes); `pycodestyle .` is the PEP 8 check (settings in `setup.cfg`, since it
+does not read `pyproject.toml`). Lines are at most 99 characters, the limit PEP 8 allows a
+project to agree on.
+
 Plotting (`OntologyNavigator.plot*`) is an optional extra: `pip install -e ".[plot]"` (networkx,
 matplotlib, pygraphviz — the last needs the system graphviz headers, `libgraphviz-dev`). Plot
 imports are lazy, so the core library depends only on owlready2; plot tests skip without the extra.

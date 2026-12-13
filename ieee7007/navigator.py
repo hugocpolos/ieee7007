@@ -1,8 +1,8 @@
 def _import_plotting():
     # Plotting is optional: install with `pip install ieee7007[plot]`.
     try:
-        import networkx as nx
         import matplotlib.pyplot as plt
+        import networkx as nx
     except ImportError as e:
         raise ImportError("plotting requires the 'plot' extra: pip install ieee7007[plot]") from e
     return nx, plt
@@ -221,7 +221,8 @@ class OntologyNavigator:
     def get_inverse_property_of_individual_by_index(self, individual, index):
         return self.get_all_inverse_properties_of_an_individual(individual)[index]
 
-    def search_relation_between_individual_and_class(self, individual, target_class, ignore_list=[]):
+    def search_relation_between_individual_and_class(self, individual, target_class,
+                                                     ignore_list=()):
         original_individual = individual
         previous_visited = list()
         return self._recursive_deep_search_class_from_individual(original_individual,
@@ -249,7 +250,8 @@ class OntologyNavigator:
 
             visited_list.append(individual)
 
-    def search_inverse_relation_between_individual_and_class(self, individual, target_class, ignore_list=[]):
+    def search_inverse_relation_between_individual_and_class(self, individual, target_class,
+                                                             ignore_list=()):
         original_individual = individual
         previous_visited = list()
         return self._recursive_inverse_deep_search_class_from_individual(original_individual,

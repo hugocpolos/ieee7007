@@ -14,6 +14,7 @@ dependencies = ["owlready2>=0.47"]
 [project.optional-dependencies]
 plot = ["networkx", "matplotlib", "pygraphviz"]
 test = ["pytest>=8"]
+lint = ["ruff==0.17.7", "pycodestyle==2.15.0"]
 
 [tool.setuptools]
 packages = ["ieee7007"]
@@ -23,3 +24,12 @@ ieee7007 = ["ontologies/*.owl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# Linter: bugs, imports, outdated syntax. PEP 8 layout is pycodestyle's job (setup.cfg).
+[tool.ruff]
+line-length = 99
+target-version = "py312"
+extend-exclude = ["ieee7007.egg-info"]
+
+[tool.ruff.lint]
+select = ["F", "B", "I", "UP"]
