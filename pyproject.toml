@@ -32,4 +32,4 @@ target-version = "py312"
 extend-exclude = ["ieee7007.egg-info"]
 
 [tool.ruff.lint]
-select = ["F", "B", "I", "UP"]
+select = ["F", "B", "I", "UP", "ARG", "RET"]

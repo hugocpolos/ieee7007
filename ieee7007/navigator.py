@@ -157,8 +157,7 @@ class OntologyNavigator:
 
     def search_individual_by_name(self, name, strict=False):
         name = name if strict else f'*{name}*'
-        search_result = self.__onto__.search(iri=name)
-        return search_result
+        return self.__onto__.search(iri=name)
 
     def get_individual_by_name(self, name):
         for i in self.all_individuals:
@@ -176,10 +175,9 @@ class OntologyNavigator:
         return possible_classes
 
     def get_individuals_of_a_class(self, cls):
-        individuals = list(x for x in self.all_individuals if cls in x.is_a)
-        return individuals
+        return list(x for x in self.all_individuals if cls in x.is_a)
 
-    def get_individuals_of_a_class_by_class_name(self, classname, strict=False):
+    def get_individuals_of_a_class_by_class_name(self, classname, strict=False):  # noqa: ARG002
         search_result = list()
         for cls in self.get_class_by_name(classname):
             search_result.extend(self.__onto__.search(type=cls))
@@ -249,6 +247,7 @@ class OntologyNavigator:
                 return (property_relation.source, property_relation.prop, next_hop)
 
             visited_list.append(individual)
+        return None
 
     def search_inverse_relation_between_individual_and_class(self, individual, target_class,
                                                              ignore_list=()):
@@ -279,3 +278,4 @@ class OntologyNavigator:
             if next_hop:
                 return (individual, relation[1], next_hop)
             visited_list.append(individual)
+        return None

@@ -163,8 +163,7 @@ class IEEE7007Base:
             ind: The newly created individual.
         """
         with self._ontology:
-            ind = self._loader.new_individual(individual_class.value, individual_name)
-        return ind
+            return self._loader.new_individual(individual_class.value, individual_name)
 
     def new_property(self, property_class, source_individual, target_individual):
         """

@@ -134,7 +134,7 @@ def test_import_individuals_file_links_without_copying(tmp_path):
     assert f"<{TREE_IRI}#follow_path> {rdf_type}" not in text
 
 
-def test_version_iris_match_package_version(evm):
+def test_version_iris_match_package_version():
     import tomllib
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     with open(os.path.join(root, "pyproject.toml"), "rb") as fh:
