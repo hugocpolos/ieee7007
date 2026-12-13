@@ -5,7 +5,7 @@ class FakeOntoClass:
 
     def __call__(self, individual_name):
         self._world.new_individual(individual_name)
-        print("[{}] created individual {}".format(self.name, individual_name))
+        print(f"[{self.name}] created individual {individual_name}")
 
 
 class FakeIndividual:

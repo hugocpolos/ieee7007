@@ -1,4 +1,5 @@
-"""HermiT on the example scenario: consistent, and every inferred type is a declared, namespaced term.
+"""HermiT on the example scenario: consistent, and every inferred type is a declared, namespaced
+term.
 
 The namespace check catches dangling IRIs: before they were fixed, HermiT typed individuals with
 classes such as file://tlo#ActionEvent that no ontology declares.
@@ -34,7 +35,8 @@ def test_inferred_types_are_declared_terms(reasoned):
     inferred = {c for i in reasoned.ontology().individuals() for c in i.INDIRECT_is_a
                 if isinstance(c, owlready2.ThingClass)}
     inferred |= {p for c in w.classes() for p in c.is_a if isinstance(p, owlready2.ThingClass)}
-    foreign = sorted(c.iri for c in inferred if not c.iri.startswith(NAMESPACE) and c.iri != OWL_THING)
+    foreign = sorted(c.iri for c in inferred
+                     if not c.iri.startswith(NAMESPACE) and c.iri != OWL_THING)
     assert foreign == []
     declared = set(w.classes())
     assert sorted(c.iri for c in inferred if c not in declared and c.iri != OWL_THING) == []

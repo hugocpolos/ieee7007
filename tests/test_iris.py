@@ -38,7 +38,8 @@ def test_terms_live_in_the_namespace(evm):
 
 
 def test_every_enum_member_exists(evm):
-    assert [c.value for c in IEEE7007Classes if evm._factory.get_factory_by_name(c.value) is None] == []
+    assert [c.value for c in IEEE7007Classes
+            if evm._factory.get_factory_by_name(c.value) is None] == []
     resolved = [evm._factory.get_factory_by_name(c.value) for c in IEEE7007Classes]
     assert [c.iri for c in resolved if not c.iri.startswith(NAMESPACE)] == []
     properties = {p.name: p for p in evm.world().properties()}
@@ -129,10 +130,11 @@ def test_import_individuals_file_links_without_copying(tmp_path):
     assert f"<{RUN_IRI}> <http://www.w3.org/2002/07/owl#imports> <{TREE_IRI}>" in text
     assert f"<{TREE_IRI}#follow_path> <{NAMESPACE}nep#is_implemented_by> <{RUN_IRI}#occ_1>" in text
     # The tree's own individual is not written again.
-    assert f"<{TREE_IRI}#follow_path> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>" not in text
+    rdf_type = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
+    assert f"<{TREE_IRI}#follow_path> {rdf_type}" not in text
 
 
-def test_version_iris_match_package_version(evm):
+def test_version_iris_match_package_version():
     import tomllib
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     with open(os.path.join(root, "pyproject.toml"), "rb") as fh:

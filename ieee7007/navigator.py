@@ -1,8 +1,8 @@
 def _import_plotting():
     # Plotting is optional: install with `pip install ieee7007[plot]`.
     try:
-        import networkx as nx
         import matplotlib.pyplot as plt
+        import networkx as nx
     except ImportError as e:
         raise ImportError("plotting requires the 'plot' extra: pip install ieee7007[plot]") from e
     return nx, plt
@@ -157,8 +157,7 @@ class OntologyNavigator:
 
     def search_individual_by_name(self, name, strict=False):
         name = name if strict else f'*{name}*'
-        search_result = self.__onto__.search(iri=name)
-        return search_result
+        return self.__onto__.search(iri=name)
 
     def get_individual_by_name(self, name):
         for i in self.all_individuals:
@@ -176,10 +175,9 @@ class OntologyNavigator:
         return possible_classes
 
     def get_individuals_of_a_class(self, cls):
-        individuals = list(x for x in self.all_individuals if cls in x.is_a)
-        return individuals
+        return list(x for x in self.all_individuals if cls in x.is_a)
 
-    def get_individuals_of_a_class_by_class_name(self, classname, strict=False):
+    def get_individuals_of_a_class_by_class_name(self, classname, strict=False):  # noqa: ARG002
         search_result = list()
         for cls in self.get_class_by_name(classname):
             search_result.extend(self.__onto__.search(type=cls))
@@ -221,7 +219,8 @@ class OntologyNavigator:
     def get_inverse_property_of_individual_by_index(self, individual, index):
         return self.get_all_inverse_properties_of_an_individual(individual)[index]
 
-    def search_relation_between_individual_and_class(self, individual, target_class, ignore_list=[]):
+    def search_relation_between_individual_and_class(self, individual, target_class,
+                                                     ignore_list=()):
         original_individual = individual
         previous_visited = list()
         return self._recursive_deep_search_class_from_individual(original_individual,
@@ -248,8 +247,10 @@ class OntologyNavigator:
                 return (property_relation.source, property_relation.prop, next_hop)
 
             visited_list.append(individual)
+        return None
 
-    def search_inverse_relation_between_individual_and_class(self, individual, target_class, ignore_list=[]):
+    def search_inverse_relation_between_individual_and_class(self, individual, target_class,
+                                                             ignore_list=()):
         original_individual = individual
         previous_visited = list()
         return self._recursive_inverse_deep_search_class_from_individual(original_individual,
@@ -277,3 +278,4 @@ class OntologyNavigator:
             if next_hop:
                 return (individual, relation[1], next_hop)
             visited_list.append(individual)
+        return None
